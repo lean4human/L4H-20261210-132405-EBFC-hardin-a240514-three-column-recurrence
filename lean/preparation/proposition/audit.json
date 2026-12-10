@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height one there is a single row with exactly three positions, and the OEIS offset sets aside the empty-height index.",
+      "clause": "binary-board-count",
+      "conclusion": "Taking the cardinality of the filtered board set is the literal sequence value a(n) specified by the source.",
+      "definitions": "The type Fin n × Fin 3 → Bool represents the n by three boards, and Finset.univ contains each such labeled board exactly once.",
+      "dependencies": "The count uses the finite board type, its decidable legality predicate, and the Mathlib filtered finite-set cardinality.",
+      "hypotheses": "A board enters the filter precisely when the first-bit condition and the local neighbor rule in hardinA240514Legal hold.",
+      "nonvacuity": "The board with value (i+j) modulo two at position (i,j) has upper-left zero and is legal for every positive height.",
+      "quantifiers": "For each positive integer height, the count ranges over every function from the fixed row and column positions to the binary alphabet.",
+      "scope_and_credit": "OEIS A240514 NAME describes the three-column count credited to R. H. Hardin. The domain consists of fixed board positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one the first row is present and its first column is still the upper-left position required by the rule.",
+      "clause": "row-major-first-bit",
+      "conclusion": "The first entry of each admitted board is zero, which enforces the OEIS convention for introducing the binary labels.",
+      "definitions": "The Boolean value false represents zero, and the zero-indexed pair is the first location in row-major order.",
+      "dependencies": "The zero-row witness uses the positive height and the indexing of Fin n. The three-column index always contains column zero.",
+      "hypotheses": "Binary entries introduce the labels in row-major order as soon as the first entry is zero, with no extra occurrence hypothesis.",
+      "nonvacuity": "The single row with entries zero, one, zero satisfies both the first-bit condition and the neighbor exclusion.",
+      "quantifiers": "At every positive height there is a unique row with index zero. The existential clause singles out that row and column zero.",
+      "scope_and_credit": "This clause translates the row-major introduction rule of the NAME in Hardin’s OEIS A240514 for a binary alphabet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge drops the missing direction, a corner drops both exterior directions, and a one-row board drops both vertical directions.",
+      "clause": "open-grid-boundaries",
+      "conclusion": "The sum of horizontal and vertical indicators uses only orthogonally adjacent positions belonging to the board.",
+      "definitions": "Each horizontal indicator accesses the adjacent column only when its index is in range. The vertical guards in legality do the same for rows.",
+      "dependencies": "The horizontal definition is called in the universal legality predicate, which adds its independently guarded vertical terms.",
+      "hypotheses": "The board has a fixed indexing of positions and open edges. Each indicator for a missing neighbor has value zero.",
+      "nonvacuity": "The middle position of a single row still has two tested horizontal positions, so the boundary convention leaves a substantive test.",
+      "quantifiers": "The position bounds apply to every row and column used by the legality test, including the first and last positions.",
+      "scope_and_credit": "The open rectangle is the adjacency convention in the NAME of OEIS A240514 and its displayed board examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The excluded value stays two at edges and corners. In a single row the count consists solely of the available horizontal neighbors.",
+      "clause": "local-equal-neighbor-exclusion",
+      "conclusion": "A board passes the local rule exactly when the total at every cell satisfies the displayed Lean inequality to two.",
+      "definitions": "The equality indicator contributes one for a matching bit. Its horizontal sum plus the two guarded vertical contributions is the equal-neighbor count.",
+      "dependencies": "The local predicate uses the equal-bit indicator and the guarded horizontal counter together with the two guarded row indices.",
+      "hypotheses": "The formula requires the count of existing equal-valued neighbors to differ from two at each indexed cell.",
+      "nonvacuity": "At height one, row zero-zero-zero fails at its middle cell and row zero-one-zero passes, so the local test distinguishes boards.",
+      "quantifiers": "The two universal binders cover each cell of each candidate board using all row indices and all three column indices.",
+      "scope_and_credit": "The excluded case is the exact local condition in Hardin’s OEIS A240514 NAME and is applied independently at each cell.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height twenty-one the largest lag has index one. Height twenty would require index zero, which lies outside OEIS A240514.",
+      "clause": "first-recurrence-height",
+      "conclusion": "The positive proposition requires the recurrence at every height starting with twenty-one, including the first eligible height.",
+      "definitions": "The index n is the height, and a delayed term at lag k has the positive index n−k for each lag from one through twenty.",
+      "dependencies": "The condition makes every subtraction n−k in a count argument equal ordinary integer subtraction on positive indices.",
+      "hypotheses": "The OEIS offset starts the sequence at one, so the largest lag imposes height at least twenty-one on each complete recurrence instance.",
+      "nonvacuity": "Height twenty-one itself satisfies the bound, and the implication therefore imposes an actual equality on the literal finite board count.",
+      "quantifiers": "The target universally quantifies over natural heights subject to 21 ≤ n. The integer formulation quantifies over the same heights under this condition.",
+      "scope_and_credit": "The selected threshold follows from OEIS A240514 OFFSET 1,1 and the twenty lags in its empirical FORMULA.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final term at the first instance is minus a(1). Integer casts preserve subtraction throughout the equation.",
+      "clause": "signed-order-twenty-equality",
+      "conclusion": "All twenty coefficients match the OEIS order and signs, including the coefficient minus one at lag twenty, and the equality states the positive recurrence.",
+      "definitions": "The left side is the count at n cast to ℤ. The right side casts the count at each successive lag to ℤ before combining it with its signed coefficient.",
+      "dependencies": "The equality depends on the complete fixed-width board count and integer arithmetic. It is stated directly in the frozen target.",
+      "hypotheses": "The equality uses the literal board count on each side and the height condition 21 ≤ n to keep all delayed arguments in the sequence.",
+      "nonvacuity": "The universal row bound permits n=21, and both sides are determined by the admitted finite boards at heights one through twenty-one.",
+      "quantifiers": "For every n satisfying the lower bound in the preceding clause, the equation compares one current term with all twenty delayed terms.",
+      "scope_and_credit": "The empirical recurrence appears in OEIS A240514 FORMULA. The fixed TrureTuring result proves this equality for the entire indicated range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "61c8c12ba6c97f2bb26c89391f48d437fd631129eaa847944774e0bf0d03cbe6",
+  "repository": "lean4human/L4H-20261210-132405-EBFC-hardin-a240514-three-column-recurrence",
+  "reviewer_operation": "site-review-n82t3ij-sY9p9VjMZMEDH3ozUwJKzh6322_7mxLIofE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen English manuscript and accepted Chinese fields carry the complete A240514 counting rule and recurrence. The source NAME supplies the width, binary entries, row-major convention and local exclusion. OFFSET and the largest lag determine the first eligible height. The Lean target uses each condition and contains every signed FORMULA term through lag twenty. The fixed later TrureTuring result is credited independently of Hardin’s OEIS record.",
+  "source_digest": "4803905ac48009276b410baa03d30e2f2140a25ce59b108bad73a537cdbc28d4",
+  "target_id": "proposition"
+}

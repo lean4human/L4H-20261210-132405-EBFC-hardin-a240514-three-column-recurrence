@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times3$ arrays of $0$ and $1$",
+      "id": "binary-board-count",
+      "lean_fragment": "private def hardinA240514Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 3 → Bool => hardinA240514Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The first entry in row-major order is $0$, and occurrence of $1$ is optional.",
+      "id": "row-major-first-bit",
+      "lean_fragment": "  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = false) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rows and columns have fixed positions. The grid has open boundaries.",
+      "id": "open-grid-boundaries",
+      "lean_fragment": "private def hardinA240514Horizontal (r : (Fin 3 → Bool)) (j : Fin 3) : ℕ :=\n  (if h : 0 < j.val then hardinA240514EqualBit (r ⟨j.val - 1, by omega⟩) (r j) else 0) +\n  (if h : j.val + 1 < 3 then hardinA240514EqualBit (r ⟨j.val + 1, h⟩) (r j) else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each cell agrees in value with a number of neighbors different from two. Neighbors are the cells immediately above, below, to the left, or to the right that lie within the array.",
+      "id": "local-equal-neighbor-exclusion",
+      "lean_fragment": "  ∀ (i : Fin n) (j : Fin 3),\n    hardinA240514Horizontal (fun c => A (i, c)) j +\n      (if h : 0 < i.val then\n        hardinA240514EqualBit (A (⟨i.val - 1, by omega⟩, j)) (A (i, j)) else 0) +\n      (if h : i.val + 1 < n then\n        hardinA240514EqualBit (A (⟨i.val + 1, h⟩, j)) (A (i, j)) else 0) ≠ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following recurrence hold for every integer $n\\ge 21$?",
+      "id": "first-recurrence-height",
+      "lean_fragment": "  ∀ n : ℕ, 21 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\na(n)={}&4a(n-1)-3a(n-2)-2a(n-3)+2a(n-4)+2a(n-5)\\\\\n&-7a(n-6)-8a(n-7)+15a(n-8)+4a(n-9)-8a(n-10)\\\\\n&-4a(n-11)+15a(n-12)+8a(n-13)-7a(n-14)-2a(n-15)\\\\\n&+2a(n-16)+2a(n-17)-3a(n-18)-4a(n-19)-a(n-20).\n\\end{aligned}\n$$",
+      "id": "signed-order-twenty-equality",
+      "lean_fragment": "    (hardinA240514Count n : ℤ) =\n      4 * (hardinA240514Count (n - 1) : ℤ) - 3 * (hardinA240514Count (n - 2) : ℤ)\n        - 2 * (hardinA240514Count (n - 3) : ℤ) + 2 * (hardinA240514Count (n - 4) : ℤ)\n        + 2 * (hardinA240514Count (n - 5) : ℤ) - 7 * (hardinA240514Count (n - 6) : ℤ)\n        - 8 * (hardinA240514Count (n - 7) : ℤ) + 15 * (hardinA240514Count (n - 8) : ℤ)\n        + 4 * (hardinA240514Count (n - 9) : ℤ) - 8 * (hardinA240514Count (n - 10) : ℤ)\n        - 4 * (hardinA240514Count (n - 11) : ℤ) + 15 * (hardinA240514Count (n - 12) : ℤ)\n        + 8 * (hardinA240514Count (n - 13) : ℤ) - 7 * (hardinA240514Count (n - 14) : ℤ)\n        - 2 * (hardinA240514Count (n - 15) : ℤ) + 2 * (hardinA240514Count (n - 16) : ℤ)\n        + 2 * (hardinA240514Count (n - 17) : ℤ) - 3 * (hardinA240514Count (n - 18) : ℤ)\n        - 4 * (hardinA240514Count (n - 19) : ℤ) - (hardinA240514Count (n - 20) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b75131135645129b12ab0a5101223434c8d2d31b",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the literal count on an open, indexed board and the signed equality for every height at least twenty-one. The cited TrureTuring declaration supplies a proof of this entire proposition.",
+      "credit": "The OEIS author field credits R. H. Hardin and dates the entry to 6 April 2014. The source archived as revision 6 labels the recurrence empirical. The fixed formal result is credited to TrureTuring.",
+      "motivation": "The OEIS entry records a twenty-lag pattern in counts of three-column binary boards. A recurrence would determine all subsequent counts from the first twenty.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times3$ arrays of $0$ and $1$ whose upper-left entry is $0$ and in which each cell agrees in value with a number of neighbors different from two. Neighbors are the cells immediately above, below, to the left, or to the right that lie within the array.\n\nDoes the following recurrence hold for every integer $n\\ge 21$?\n\n$$\n\\begin{aligned}\na(n)={}&4a(n-1)-3a(n-2)-2a(n-3)+2a(n-4)+2a(n-5)\\\\\n&-7a(n-6)-8a(n-7)+15a(n-8)+4a(n-9)-8a(n-10)\\\\\n&-4a(n-11)+15a(n-12)+8a(n-13)-7a(n-14)-2a(n-15)\\\\\n&+2a(n-16)+2a(n-17)-3a(n-18)-4a(n-19)-a(n-20).\n\\end{aligned}\n$$",
+      "title": "Hardin’s order-20 recurrence conjecture for three-column binary arrays (OEIS A240514)"
+    },
+    "zh": {
+      "contribution": "冻结目标按开放边界及固定格位定义阵列计数，并对所有至少为二十一的高度陈述带符号的整数等式。所引 TrureTuring 声明给出了该完整命题的证明。",
+      "credit": "OEIS 的 AUTHOR 栏署名 R. H. Hardin，条目日期为 2014 年 4 月 6 日。档案标为第 6 版，其中递推标注为经验公式。固定版本的形式化证明归于 TrureTuring。",
+      "motivation": "OEIS 对三列二元阵列的计数记载了一条含二十个滞后的经验递推。若递推成立，前二十项即可确定后续所有计数。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $n\\times3$ 二元阵列的个数。左上角为 $0$，且每个格子与它同值的邻格数均不等于 $2$。邻格指阵列内与该格子上下左右直接相邻的格子。\n\n对每个整数 $n\\ge 21$，下列递推式是否成立？\n\n$$\n\\begin{aligned}\na(n)={}&4a(n-1)-3a(n-2)-2a(n-3)+2a(n-4)+2a(n-5)\\\\\n&-7a(n-6)-8a(n-7)+15a(n-8)+4a(n-9)-8a(n-10)\\\\\n&-4a(n-11)+15a(n-12)+8a(n-13)-7a(n-14)-2a(n-15)\\\\\n&+2a(n-16)+2a(n-17)-3a(n-18)-4a(n-19)-a(n-20).\n\\end{aligned}\n$$",
+      "title": "Hardin 的三列二元阵列二十阶递推猜想（OEIS A240514）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-132405-EBFC-hardin-a240514-three-column-recurrence",
+  "review_scope": {
+    "boundary_cases": "Neighbor indicators account for missing rows and columns at the edges, including both vertical directions in a single row. The first recurrence instance is n=21, where n−20=1.",
+    "correspondence": {
+      "conclusion": "The count at n equals the displayed signed combination of the twenty earlier counts in the integers for each eligible n.",
+      "correspondence": "The filtered cardinality implements the source count. The index guards, universal quantification, integer casts, and every signed lag agree with the frozen manuscript and the source.",
+      "definitions": "A board is an indexed n by three Boolean array. A legal board starts with zero and has an equal-neighbor count different from two at every cell.",
+      "hypotheses": "Only existing orthogonal neighbors enter the count. The row-major first bit is zero and every recurrence instance has height at least twenty-one.",
+      "reviewer": "site-review-n82t3ij-sY9p9VjMZMEDH3ozUwJKzh6322_7mxLIofE",
+      "scope": "This review covers the three-column recurrence in A240514. The archive separately identifies a generating function and questions about the other columns of A240519.",
+      "source_statement": "The A240514 NAME defines the array count, OFFSET starts it at height one, and FORMULA gives the empirical signed order-twenty equality."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines the equality indicator, guarded legality and the filtered cardinality. The separately cited proof declares the same count and the same universal integer equality.",
+    "domains": "The sequence indices are positive heights, the board positions are Fin n × Fin 3, the values are Boolean, and the recurrence arithmetic is over ℤ.",
+    "nonvacuity": "There are admissible boards at every positive height, for example a checkerboard with upper-left zero. The bound in the target is attained at height twenty-one.",
+    "preparer": "site-publication-b75131135645129b12ab0a5101223434c8d2d31b",
+    "reviewer": "site-review-n82t3ij-sY9p9VjMZMEDH3ozUwJKzh6322_7mxLIofE",
+    "source_sha256": "4803905ac48009276b410baa03d30e2f2140a25ce59b108bad73a537cdbc28d4",
+    "target_digest": "5ed6721d1848efdba2f129f2920c8b3260823e3142dd615c6a9ecb35ab75e9a6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A240514, revision 6, FORMULA, the line beginning “Empirical: a(n) = 4*a(n-1)”. NAME gives the array rule and OFFSET (1,1) gives the first index.",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credits R. H. Hardin, 6 April 2014, and labels the recurrence empirical in revision 6. TrureTuring proves the stated recurrence for every n ≥ 21 in the fixed declaration cited below.",
+    "revision": "b75131135645129b12ab0a5101223434c8d2d31b",
+    "sha256": "4803905ac48009276b410baa03d30e2f2140a25ce59b108bad73a537cdbc28d4"
+  },
+  "source_digest": "4803905ac48009276b410baa03d30e2f2140a25ce59b108bad73a537cdbc28d4",
+  "sources": {
+    "README.md": {
+      "sha256": "4803905ac48009276b410baa03d30e2f2140a25ce59b108bad73a537cdbc28d4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def hardinA240514EqualBit (x y : Bool) : ℕ := if x = y then 1 else 0\n\nprivate def hardinA240514Horizontal (r : (Fin 3 → Bool)) (j : Fin 3) : ℕ :=\n  (if h : 0 < j.val then hardinA240514EqualBit (r ⟨j.val - 1, by omega⟩) (r j) else 0) +\n  (if h : j.val + 1 < 3 then hardinA240514EqualBit (r ⟨j.val + 1, h⟩) (r j) else 0)\n\nprivate def hardinA240514Legal {n : ℕ} (A : Fin n × Fin 3 → Bool) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = false) ∧\n  ∀ (i : Fin n) (j : Fin 3),\n    hardinA240514Horizontal (fun c => A (i, c)) j +\n      (if h : 0 < i.val then\n        hardinA240514EqualBit (A (⟨i.val - 1, by omega⟩, j)) (A (i, j)) else 0) +\n      (if h : i.val + 1 < n then\n        hardinA240514EqualBit (A (⟨i.val + 1, h⟩, j)) (A (i, j)) else 0) ≠ 2\n\nprivate instance hardinA240514DecidableLegal {n : ℕ} (A : Fin n × Fin 3 → Bool) :\n    Decidable (hardinA240514Legal A) :=\n  inferInstanceAs (Decidable ((_ : Prop) ∧ ∀ _ _, (_ : ℕ) ≠ 2))\n\nprivate def hardinA240514Count (n : ℕ) : ℕ :=\n  (Finset.univ.filter (fun A : Fin n × Fin 3 → Bool => hardinA240514Legal A)).card\n\n/-- The recurrence for the number of admissible binary arrays with three columns. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 21 ≤ n →\n    (hardinA240514Count n : ℤ) =\n      4 * (hardinA240514Count (n - 1) : ℤ) - 3 * (hardinA240514Count (n - 2) : ℤ)\n        - 2 * (hardinA240514Count (n - 3) : ℤ) + 2 * (hardinA240514Count (n - 4) : ℤ)\n        + 2 * (hardinA240514Count (n - 5) : ℤ) - 7 * (hardinA240514Count (n - 6) : ℤ)\n        - 8 * (hardinA240514Count (n - 7) : ℤ) + 15 * (hardinA240514Count (n - 8) : ℤ)\n        + 4 * (hardinA240514Count (n - 9) : ℤ) - 8 * (hardinA240514Count (n - 10) : ℤ)\n        - 4 * (hardinA240514Count (n - 11) : ℤ) + 15 * (hardinA240514Count (n - 12) : ℤ)\n        + 8 * (hardinA240514Count (n - 13) : ℤ) - 7 * (hardinA240514Count (n - 14) : ℤ)\n        - 2 * (hardinA240514Count (n - 15) : ℤ) + 2 * (hardinA240514Count (n - 16) : ℤ)\n        + 2 * (hardinA240514Count (n - 17) : ℤ) - 3 * (hardinA240514Count (n - 18) : ℤ)\n        - 4 * (hardinA240514Count (n - 19) : ℤ) - (hardinA240514Count (n - 20) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "5ed6721d1848efdba2f129f2920c8b3260823e3142dd615c6a9ecb35ab75e9a6"
+  },
+  "target_id": "proposition"
+}

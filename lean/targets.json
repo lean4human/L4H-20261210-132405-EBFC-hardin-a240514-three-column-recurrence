@@ -24,6 +24,30 @@
           "value": "这条猜想由前二十项确定三列阵列计数的所有后续项。"
         }
       },
+      "review": {
+        "boundary_cases": "Neighbor indicators account for missing rows and columns at the edges, including both vertical directions in a single row. The first recurrence instance is n=21, where n−20=1.",
+        "correspondence": {
+          "conclusion": "The count at n equals the displayed signed combination of the twenty earlier counts in the integers for each eligible n.",
+          "correspondence": "The filtered cardinality implements the source count. The index guards, universal quantification, integer casts, and every signed lag agree with the frozen manuscript and the source.",
+          "definitions": "A board is an indexed n by three Boolean array. A legal board starts with zero and has an equal-neighbor count different from two at every cell.",
+          "hypotheses": "Only existing orthogonal neighbors enter the count. The row-major first bit is zero and every recurrence instance has height at least twenty-one.",
+          "reviewer": "site-review-n82t3ij-sY9p9VjMZMEDH3ozUwJKzh6322_7mxLIofE",
+          "scope": "This review covers the three-column recurrence in A240514. The archive separately identifies a generating function and questions about the other columns of A240519.",
+          "source_statement": "The A240514 NAME defines the array count, OFFSET starts it at height one, and FORMULA gives the empirical signed order-twenty equality."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the equality indicator, guarded legality and the filtered cardinality. The separately cited proof declares the same count and the same universal integer equality.",
+        "domains": "The sequence indices are positive heights, the board positions are Fin n × Fin 3, the values are Boolean, and the recurrence arithmetic is over ℤ.",
+        "evidence": {
+          "audit_sha256": "2be520f70086869537de9d7db965117993b121f111937b6b91f44f7409cd7be1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "61c8c12ba6c97f2bb26c89391f48d437fd631129eaa847944774e0bf0d03cbe6"
+        },
+        "nonvacuity": "There are admissible boards at every positive height, for example a checkerboard with upper-left zero. The bound in the target is attained at height twenty-one.",
+        "preparer": "site-publication-b75131135645129b12ab0a5101223434c8d2d31b",
+        "reviewer": "site-review-n82t3ij-sY9p9VjMZMEDH3ozUwJKzh6322_7mxLIofE",
+        "source_sha256": "4803905ac48009276b410baa03d30e2f2140a25ce59b108bad73a537cdbc28d4",
+        "target_digest": "5ed6721d1848efdba2f129f2920c8b3260823e3142dd615c6a9ecb35ab75e9a6"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "b75131135645129b12ab0a5101223434c8d2d31b",
         "sha256": "4803905ac48009276b410baa03d30e2f2140a25ce59b108bad73a537cdbc28d4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5ed6721d1848efdba2f129f2920c8b3260823e3142dd615c6a9ecb35ab75e9a6"
     }
   }
