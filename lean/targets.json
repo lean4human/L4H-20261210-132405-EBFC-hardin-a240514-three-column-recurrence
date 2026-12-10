@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-132405-EBFC-hardin-a240514-three-column-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times3$ arrays of $0$ and $1$ whose upper-left entry is $0$ and in which each cell agrees in value with a number of neighbors different from two. Neighbors are the cells immediately above, below, to the left, or to the right that lie within the array.\n\nDoes the following recurrence hold for every integer $n\\ge 21$?\n\n$$\n\\begin{aligned}\na(n)={}&4a(n-1)-3a(n-2)-2a(n-3)+2a(n-4)+2a(n-5)\\\\\n&-7a(n-6)-8a(n-7)+15a(n-8)+4a(n-9)-8a(n-10)\\\\\n&-4a(n-11)+15a(n-12)+8a(n-13)-7a(n-14)-2a(n-15)\\\\\n&+2a(n-16)+2a(n-17)-3a(n-18)-4a(n-19)-a(n-20).\n\\end{aligned}\n$$",
+          "title": "Hardin’s order-20 recurrence conjecture for three-column binary arrays (OEIS A240514)",
+          "value": "The conjecture determines every subsequent three-column count from the first twenty counts."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列条件的 $n\\times3$ 二元阵列的个数。左上角为 $0$，且每个格子与它同值的邻格数均不等于 $2$。邻格指阵列内与该格子上下左右直接相邻的格子。\n\n对每个整数 $n\\ge 21$，下列递推式是否成立？\n\n$$\n\\begin{aligned}\na(n)={}&4a(n-1)-3a(n-2)-2a(n-3)+2a(n-4)+2a(n-5)\\\\\n&-7a(n-6)-8a(n-7)+15a(n-8)+4a(n-9)-8a(n-10)\\\\\n&-4a(n-11)+15a(n-12)+8a(n-13)-7a(n-14)-2a(n-15)\\\\\n&+2a(n-16)+2a(n-17)-3a(n-18)-4a(n-19)-a(n-20).\n\\end{aligned}\n$$",
+          "title": "Hardin 的三列二元阵列二十阶递推猜想（OEIS A240514）",
+          "value": "这条猜想由前二十项确定三列阵列计数的所有后续项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A240514, revision 6, FORMULA, the line beginning “Empirical: a(n) = 4*a(n-1)”. NAME gives the array rule and OFFSET (1,1) gives the first index.",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credits R. H. Hardin, 6 April 2014, and labels the recurrence empirical in revision 6. TrureTuring proves the stated recurrence for every n ≥ 21 in the fixed declaration cited below.",
+        "revision": "b75131135645129b12ab0a5101223434c8d2d31b",
+        "sha256": "4803905ac48009276b410baa03d30e2f2140a25ce59b108bad73a537cdbc28d4"
+      },
+      "state": "preparing",
+      "target_digest": "5ed6721d1848efdba2f129f2920c8b3260823e3142dd615c6a9ecb35ab75e9a6"
+    }
+  }
 }
